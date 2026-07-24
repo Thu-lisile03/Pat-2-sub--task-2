@@ -1,10 +1,28 @@
- case 'A': return ".-"; case 'B': return "-..."; case 'C': return "-.-.";
-        case 'D': return "-.."; case 'E': return "."; case 'F': return "..-.";
-        case 'G': return "--."; case 'H': return "...."; case 'I': return "..";
-        case 'J': return ".---"; case 'K': return "-.-"; case 'L': return ".-..";
-        case 'M': return "--"; case 'N': return "-."; case 'O': return "---";
-        case 'P': return ".--."; case 'Q': return "--.-"; case 'R': return ".-.";
-        case 'S': return "..."; case 'T': return "-"; case 'U': return "..-";
-        case 'V': return "...-"; case 'W': return ".--"; case 'X': return "-..-";
-        case 'Y': return "-.--"; case 'Z': return "--..";
-        default: return ""; // ignore numbers and special characters
+int main() {
+    string message, fullMorse;
+    
+    cout << "Enter a message in English (A-Z characters only): ";
+    getline(cin, message);
+
+    cout << "Output Morse code:" << endl;
+
+    for(int i = 0; i < message.length(); i++) {
+        char c = message[i];
+        
+        // Only process letters A-Z
+        if(isalpha(c)) {
+            string morse = getMorse(c);
+            char upperC = toupper(c);
+            
+            // 1. Print each letter with code on new line
+            cout << upperC << ": " << morse << endl;
+            
+            // 2. Build full message with 3 spaces between letters
+            fullMorse += morse + " ";
+        }
+    }
+
+    cout << "Full Morse Code Message: " << fullMorse << endl;
+
+    return 0;
+}
