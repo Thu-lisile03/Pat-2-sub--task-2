@@ -1,0 +1,6 @@
+#include <iostream>
+#include <string>
+#include <cctype> // for toupper
+using namespace std;
+
+// Function to get Morse code for a letter
