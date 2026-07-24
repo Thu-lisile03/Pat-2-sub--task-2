@@ -4,3 +4,5 @@
 using namespace std;
 
 // Function to get Morse code for a letter
+string getMorse(char c) {
+    switch(toupper(c)) {
